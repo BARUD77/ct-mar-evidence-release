@@ -1,0 +1,65 @@
+{
+ "mask_dice": {
+  "estimated": 0.7728581685085478,
+  "official": 0.9907826127438488,
+  "percase": 0.5598657599839651
+ },
+ "base_seed_sd": {
+  "estimated": 0.014440700639014308,
+  "official": 0.023559400541252575,
+  "percase": 0.02496253430342945
+ },
+ "base_seed_sd_art": {
+  "estimated": 2.0546524804778015,
+  "official": 2.000504533815045,
+  "percase": 10.79762074781703
+ },
+ "base_components": {
+  "estimated": {
+   "rmse": 1.1240681108636914,
+   "ssim": 1.5522397992254664,
+   "noise": 0.010377541903791757,
+   "sobel_rel_avg": 0.9385856633639396,
+   "streakamplitude": 1.8909499275236752,
+   "metal_geometry_comb": 1.583409758479811,
+   "bone_geometry_comb": 1.3731828532027563,
+   "spr_maxdiff_rel": 2.3997413335664475
+  },
+  "official": {
+   "rmse": 0.9799359288171626,
+   "ssim": 1.4177661961750958,
+   "noise": 0.010900327163637827,
+   "sobel_rel_avg": 0.8415847924087192,
+   "streakamplitude": 1.6921816859336647,
+   "metal_geometry_comb": 0.22671211059769295,
+   "bone_geometry_comb": 1.4550399370104308,
+   "spr_maxdiff_rel": 2.327238875350397
+  },
+  "percase": {
+   "rmse": 1.8179182019073685,
+   "ssim": 2.364779652854948,
+   "noise": 0.021001983291801366,
+   "sobel_rel_avg": 1.2882372063233432,
+   "streakamplitude": 2.396725502131086,
+   "metal_geometry_comb": 2.627057090137826,
+   "bone_geometry_comb": 1.716026390956062,
+   "spr_maxdiff_rel": 2.6729035969546695
+  }
+ },
+ "official_minus_estimated_components": {
+  "rmse": -0.14413218204652878,
+  "ssim": -0.1344736030503706,
+  "noise": 0.0005227852598460696,
+  "sobel_rel_avg": -0.09700087095522036,
+  "streakamplitude": -0.1987682415900105,
+  "metal_geometry_comb": -1.356697647882118,
+  "bone_geometry_comb": 0.08185708380767442,
+  "spr_maxdiff_rel": -0.0725024582160505
+ },
+ "official_minus_estimated_final": -0.24014939183409728,
+ "share_metal_measure": 0.706173789115489,
+ "slope_score_estimated": 0.015854140323142595,
+ "slope_art_estimated": 1.2246321693127404,
+ "slope_score_official": 0.015312106470585053,
+ "slope_art_official": 1.414069672485707
+}

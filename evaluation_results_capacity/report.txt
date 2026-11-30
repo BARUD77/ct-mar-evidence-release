@@ -1,0 +1,84 @@
+
+====================================================================================================
+BODY  (n = 1237 validation slices)
+sanity: share of patient pixels >= 60 mm from metal labelled 'clean' by the input map: median 0.956
+
+[1] Per class (pooled over slices): share of valid pixels | RMSE | low-pass RMSE | high-pass RMSE (HU) | mean SSIM
+class       share |               ma                |               li                |              base               |              wide              
+air         0.594 |     67.1  23.8  61.0 0.8082     |     69.8  49.9  40.6 0.8925     |     27.8   5.5  26.6 0.9616     |     27.0   5.0  26.0 0.9633    
+clean       0.333 |     56.2   9.6  53.1 0.8935     |     79.0  55.8  51.5 0.9156     |     36.7   7.7  34.4 0.9525     |     36.0   7.4  33.8 0.9538    
+mild        0.048 |     97.1  34.2  81.1 0.8184     |    119.0  95.5  62.8 0.8932     |     47.9  16.5  41.4 0.9438     |     46.0  15.4  40.1 0.9465    
+artifact    0.026 |    329.8 239.0 194.2 0.6265     |    155.2 123.6  87.5 0.8357     |     72.6  39.0  53.0 0.9230     |     69.3  36.7  51.1 0.9279    
+d0-5        0.002 |    788.5 563.8 527.4 0.1727     |    308.2 242.0 216.2 0.4783     |    114.7  62.9  80.9 0.8711     |    110.2  60.0  78.4 0.8793    
+d5-10       0.005 |    352.6 242.2 210.1 0.4616     |    132.9  89.7  80.4 0.7707     |     79.4  42.0  58.7 0.9017     |     76.1  39.8  56.7 0.9090    
+d10-20      0.017 |    192.4 122.1 124.8 0.6954     |     99.6  67.0  64.5 0.8653     |     57.7  26.0  46.6 0.9297     |     55.3  24.5  45.0 0.9341    
+d20-40      0.055 |    115.5  67.9  80.7 0.8127     |     83.9  54.8  57.7 0.8969     |     46.0  16.3  39.9 0.9434     |     44.2  15.2  38.8 0.9459    
+d>=40       0.328 |     60.7  24.2  51.8 0.8958     |     88.4  67.2  52.3 0.9164     |     37.7   9.5  34.7 0.9528     |     36.9   9.1  34.1 0.9541    
+
+[2] Where does wide - baseline gain come from? Contribution to the change in whole-image SSIM (per slice, adds up exactly) and to the change in MSE
+  total Delta SSIM_image +0.00172 (patient +0.00069, air +0.00103)
+  class      dSSIM contrib                95% CI % of total % of patient dMSE contrib  lp part  hp part   per-pixel dSSIM   per-pixel dRMSE
+  air             +0.00103   [+0.00093, +0.00113]        60%                     23.43     3.22    18.35          +0.00174          -0.72 HU
+  clean           +0.00043   [+0.00041, +0.00046]        25%          63%        18.03     1.44    14.30          +0.00130          -0.75 HU
+  mild            +0.00013   [+0.00012, +0.00014]         8%          19%         8.45     1.66     5.08          +0.00272          -1.89 HU
+  artifact        +0.00013   [+0.00011, +0.00015]         7%          18%        12.12     4.60     4.93          +0.00491          -3.28 HU
+  patient MSE gain 38.60 HU^2: low-pass 7.69 (20%), high-pass 24.31 (63%)  [cross term = remainder]
+
+[3] Patient pixels by distance to metal: wide - baseline (pooled)
+  band      share of patient   dRMSE  dlpRMSE  dhpRMSE  dSSIM/px  % of patient SSIM gain
+  d0-5                 0.005   -4.49    -2.90    -2.45  +0.00816                      2%
+  d5-10                0.012   -3.30    -2.25    -2.01  +0.00731                      5%
+  d10-20               0.042   -2.40    -1.52    -1.59  +0.00433                     11%
+  d20-40               0.134   -1.75    -1.16    -1.17  +0.00249                     20%
+  d>=40                0.807   -0.86    -0.46    -0.66  +0.00131                     62%
+
+[4] Flat soft tissue >= 150 px from metal: high-pass error vs the noise floor (audit: GT noise not shared with the input), medians over slices, HU
+  GT high-pass noise 28.7 = shared with input 14.0 (+) unpredictable 22.3  <- floor for the error
+  ma    hp error  43.9 | error/floor variance ratio  3.45 | excess over floor  35.3 | output hp noise  40.7  (n=1141)
+  li    hp error  32.3 | error/floor variance ratio  1.99 | excess over floor  20.6 | output hp noise  22.5  (n=1141)
+  base  hp error  26.8 | error/floor variance ratio  1.22 | excess over floor   9.4 | output hp noise   7.5  (n=1141)
+  wide  hp error  26.5 | error/floor variance ratio  1.20 | excess over floor   9.1 | output hp noise   7.5  (n=1141)
+
+  VERDICT (body, pre-specified rule): MIXED  [clean share of patient SSIM gain 63%, mild+artifact 37%, high-pass share of patient MSE gain 63%]
+
+====================================================================================================
+HEAD  (n = 163 validation slices)
+sanity: share of patient pixels >= 60 mm from metal labelled 'clean' by the input map: median 0.767
+
+[1] Per class (pooled over slices): share of valid pixels | RMSE | low-pass RMSE | high-pass RMSE (HU) | mean SSIM
+class       share |               ma                |               li                |              base               |              wide              
+air         0.624 |     83.6  55.7  50.8 0.7879     |     32.2  18.0  23.8 0.9309     |     10.5   6.3   6.8 0.9940     |      9.5   5.5   6.4 0.9949    
+clean       0.189 |     66.8  15.4  58.4 0.8861     |     45.6  22.8  34.3 0.9418     |     21.2  12.1  13.8 0.9923     |     20.2  11.5  13.0 0.9930    
+mild        0.090 |    104.3  37.1  84.2 0.8196     |     64.1  37.2  43.3 0.9119     |     31.7  20.0  18.0 0.9880     |     30.4  19.2  17.2 0.9890    
+artifact    0.097 |    397.2 273.3 213.2 0.6008     |    169.1 126.8 100.0 0.8275     |     65.6  45.7  30.8 0.9721     |     62.4  43.3  29.3 0.9745    
+d0-5        0.007 |    999.4 711.2 555.6 0.1571     |    520.1 410.7 319.8 0.3986     |    133.3  94.9  59.6 0.9186     |    130.6  93.4  57.6 0.9244    
+d5-10       0.016 |    471.6 302.8 266.7 0.4189     |    162.2 113.0  85.1 0.7241     |     82.3  58.4  37.7 0.9570     |     77.2  54.5  35.3 0.9615    
+d10-20      0.049 |    268.9 165.5 156.8 0.6278     |     98.7  63.3  58.4 0.8416     |     53.1  36.4  26.0 0.9773     |     50.2  34.1  24.7 0.9792    
+d20-40      0.117 |    145.6  89.9  86.1 0.7883     |     65.8  37.9  43.4 0.9053     |     34.3  21.9  18.8 0.9872     |     32.7  20.8  18.0 0.9881    
+d>=40       0.188 |     70.1  39.8  48.1 0.9000     |     41.8  21.4  30.5 0.9548     |     22.3  13.1  13.9 0.9925     |     21.0  12.1  13.1 0.9932    
+
+[2] Where does wide - baseline gain come from? Contribution to the change in whole-image SSIM (per slice, adds up exactly) and to the change in MSE
+  total Delta SSIM_image +0.00099 (patient +0.00044, air +0.00056)
+  class      dSSIM contrib                95% CI % of total % of patient dMSE contrib  lp part  hp part   per-pixel dSSIM   per-pixel dRMSE
+  air             +0.00056   [+0.00048, +0.00063]        56%                     13.05     6.14     3.78          +0.00089          -1.04 HU
+  clean           +0.00012   [+0.00010, +0.00013]        12%          27%         7.86     2.54     3.64          +0.00062          -1.00 HU
+  mild            +0.00009   [+0.00008, +0.00010]         9%          21%         7.33     3.12     2.62          +0.00099          -1.31 HU
+  artifact        +0.00023   [+0.00019, +0.00028]        23%          53%        40.13    20.62     8.51          +0.00236          -3.23 HU
+  patient MSE gain 55.32 HU^2: low-pass 26.29 (48%), high-pass 14.76 (27%)  [cross term = remainder]
+
+[3] Patient pixels by distance to metal: wide - baseline (pooled)
+  band      share of patient   dRMSE  dlpRMSE  dhpRMSE  dSSIM/px  % of patient SSIM gain
+  d0-5                 0.018   -2.70    -1.51    -1.99  +0.00580                      9%
+  d5-10                0.042   -5.15    -3.94    -2.33  +0.00449                     16%
+  d10-20               0.129   -2.91    -2.25    -1.30  +0.00188                     21%
+  d20-40               0.312   -1.55    -1.05    -0.80  +0.00096                     26%
+  d>=40                0.499   -1.34    -0.93    -0.76  +0.00065                     28%
+
+[4] Flat soft tissue >= 150 px from metal: high-pass error vs the noise floor (audit: GT noise not shared with the input), medians over slices, HU
+  GT high-pass noise 8.4 = shared with input 5.3 (+) unpredictable 6.5  <- floor for the error
+  ma    hp error  43.5 | error/floor variance ratio 47.00 | excess over floor  42.9 | output hp noise  43.3  (n=128)
+  li    hp error  27.2 | error/floor variance ratio 17.96 | excess over floor  26.4 | output hp noise  27.0  (n=128)
+  base  hp error   7.9 | error/floor variance ratio  1.41 | excess over floor   4.4 | output hp noise   2.6  (n=128)
+  wide  hp error   7.8 | error/floor variance ratio  1.35 | excess over floor   4.0 | output hp noise   2.7  (n=128)
+
+  VERDICT (head, pre-specified rule): ARTIFACT-DOMINATED  [clean share of patient SSIM gain 27%, mild+artifact 73%, high-pass share of patient MSE gain 27%]

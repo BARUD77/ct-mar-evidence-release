@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+data_npy/
+checkpoints/
+aapm_evaluation/
+models/acdnet/
+models/oscnet/
+wandb/
+figures/
+*.npy
+*.pt
+*.pth

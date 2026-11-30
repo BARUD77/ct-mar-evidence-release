@@ -1,0 +1,444 @@
+{
+  "n_slices_analysed": 14000,
+  "split_sizes_full": {
+    "train": 12600,
+    "val": 1400
+  },
+  "args": {
+    "ma_dir": "data_npy\\input\\MA_image",
+    "gt_dir": "data_npy\\GT",
+    "li_dir": "data_npy\\input\\LI",
+    "mask_dir": "data_npy\\input\\metal_mask",
+    "out_dir": "evaluation_results_data_audit",
+    "workers": 4,
+    "max_slices": 0,
+    "grad_thr": 12.0,
+    "ceiling_n": 200,
+    "refine_min": 0.9,
+    "close_sim": 0.97,
+    "same_lp_hu": 10.0,
+    "group_thr": 0.97,
+    "n_null": 200000,
+    "seed": 0
+  },
+  "note": "train/val only (baselines/common/data.py split); the test set is not read.",
+  "A_noise": {
+    "body": {
+      "n_slices": 12374,
+      "sigma_gt_hu_median": 33.67999458312988,
+      "sigma_gt_hu_iqr": [
+        28.155967712402344,
+        53.65417003631592
+      ],
+      "sigma_ma_hu_median": 46.75290107727051,
+      "bands": {
+        "30-60": {
+          "n_slices": 12356,
+          "ratio_median": 2.8748012321103076,
+          "ratio_iqr": [
+            1.4919491911267877,
+            4.737662758673453
+          ],
+          "corr_median": 0.19112939091473694,
+          "corr_iqr": [
+            0.11935958196314034,
+            0.4588100072979514
+          ],
+          "corr_hp1px_median": 0.09312737292835595,
+          "hp_sigma_gt_hu": 30.151754865882435,
+          "hp_sigma_ma_hu": 54.194596876782505,
+          "hp_sigma_shared_hu": 14.637848746903893,
+          "hp_sigma_gt_unpredictable_hu": 23.911218216345727,
+          "frac_gt_var_unpredictable_median": 0.6738459631165535,
+          "frac_gt_var_unpredictable_iqr": [
+            0.2816472675741511,
+            0.8498741458560497
+          ],
+          "flat_tissue_ssim_limit_median": 0.9673760864824748,
+          "flat_tissue_ssim_limit_iqr": [
+            0.9479790741966255,
+            0.9817789108426951
+          ],
+          "median_bias_ma_minus_gt_hu": -2.2142181396484375
+        },
+        "60-100": {
+          "n_slices": 12366,
+          "ratio_median": 2.225517539779597,
+          "ratio_iqr": [
+            1.2067557373200364,
+            3.345662266407833
+          ],
+          "corr_median": 0.2551402174470506,
+          "corr_iqr": [
+            0.16683593161895013,
+            0.5730457435991821
+          ],
+          "corr_hp1px_median": 0.12005870506581767,
+          "hp_sigma_gt_hu": 30.030166454289375,
+          "hp_sigma_ma_hu": 44.83981584402247,
+          "hp_sigma_shared_hu": 14.93716281564034,
+          "hp_sigma_gt_unpredictable_hu": 23.76738283723931,
+          "frac_gt_var_unpredictable_median": 0.658442226421335,
+          "frac_gt_var_unpredictable_iqr": [
+            0.28805655625593996,
+            0.8193618866774237
+          ],
+          "flat_tissue_ssim_limit_median": 0.9678313510878516,
+          "flat_tissue_ssim_limit_iqr": [
+            0.9500637614832906,
+            0.9814397245112256
+          ],
+          "median_bias_ma_minus_gt_hu": -1.6494598388671875
+        },
+        "100-150": {
+          "n_slices": 12364,
+          "ratio_median": 1.9910751648060532,
+          "ratio_iqr": [
+            1.0732255421196828,
+            2.94940564456119
+          ],
+          "corr_median": 0.28920367465431285,
+          "corr_iqr": [
+            0.1880335881087257,
+            0.6313762545836815
+          ],
+          "corr_hp1px_median": 0.13017245586317222,
+          "hp_sigma_gt_hu": 29.595061578984375,
+          "hp_sigma_ma_hu": 41.21051465821012,
+          "hp_sigma_shared_hu": 14.862530157380302,
+          "hp_sigma_gt_unpredictable_hu": 23.075133596319958,
+          "frac_gt_var_unpredictable_median": 0.6525628159326566,
+          "frac_gt_var_unpredictable_iqr": [
+            0.27451693664708454,
+            0.8086206879050806
+          ],
+          "flat_tissue_ssim_limit_median": 0.9698081573557102,
+          "flat_tissue_ssim_limit_iqr": [
+            0.9525878700834558,
+            0.9826005380588008
+          ],
+          "median_bias_ma_minus_gt_hu": -1.17034912109375
+        },
+        ">=150": {
+          "n_slices": 11511,
+          "ratio_median": 1.9256650662671861,
+          "ratio_iqr": [
+            1.0670656139941257,
+            2.9649092002634676
+          ],
+          "corr_median": 0.2702843633111194,
+          "corr_iqr": [
+            0.1608089963715879,
+            0.6301549254036052
+          ],
+          "corr_hp1px_median": 0.11409184403403212,
+          "hp_sigma_gt_hu": 29.2112536239624,
+          "hp_sigma_ma_hu": 40.620912126159666,
+          "hp_sigma_shared_hu": 14.006075532621198,
+          "hp_sigma_gt_unpredictable_hu": 22.764335830517823,
+          "frac_gt_var_unpredictable_median": 0.6680837961470989,
+          "frac_gt_var_unpredictable_iqr": [
+            0.24878245421546952,
+            0.8309973620718549
+          ],
+          "flat_tissue_ssim_limit_median": 0.9707203288266867,
+          "flat_tissue_ssim_limit_iqr": [
+            0.9530490121185659,
+            0.9832189920963041
+          ],
+          "median_bias_ma_minus_gt_hu": -0.70819091796875
+        }
+      },
+      "verdict_band": ">=150",
+      "verdict": "PARTLY SHARED (a shared component, e.g. noise/texture of the source scan, plus independent simulation noise; the independent part is an irreducible floor)"
+    },
+    "head": {
+      "n_slices": 1626,
+      "sigma_gt_hu_median": 10.376775741577148,
+      "sigma_gt_hu_iqr": [
+        9.269187927246094,
+        13.631628036499023
+      ],
+      "sigma_ma_hu_median": 53.72431182861328,
+      "bands": {
+        "30-60": {
+          "n_slices": 1609,
+          "ratio_median": 75.26972161572644,
+          "ratio_iqr": [
+            42.38033654960775,
+            129.8459748574567
+          ],
+          "corr_median": 0.024545979415683056,
+          "corr_iqr": [
+            0.007199384521372943,
+            0.05137482228276818
+          ],
+          "corr_hp1px_median": 0.012741134441071724,
+          "hp_sigma_gt_hu": 7.811840687942505,
+          "hp_sigma_ma_hu": 70.8190123260498,
+          "hp_sigma_shared_hu": 3.119077927186337,
+          "hp_sigma_gt_unpredictable_hu": 6.569535974121093,
+          "frac_gt_var_unpredictable_median": 0.8352169194613184,
+          "frac_gt_var_unpredictable_iqr": [
+            0.38331516941185434,
+            1.0
+          ],
+          "flat_tissue_ssim_limit_median": 0.9971501699599353,
+          "flat_tissue_ssim_limit_iqr": [
+            0.995959808121712,
+            0.9986540738232333
+          ],
+          "median_bias_ma_minus_gt_hu": -4.083404541015625
+        },
+        "60-100": {
+          "n_slices": 1599,
+          "ratio_median": 42.93082598548819,
+          "ratio_iqr": [
+            24.989485388334288,
+            69.71941611010848
+          ],
+          "corr_median": 0.04408693807274546,
+          "corr_iqr": [
+            0.019615395132941,
+            0.08409672317559143
+          ],
+          "corr_hp1px_median": 0.019471338324174307,
+          "hp_sigma_gt_hu": 7.883939171218872,
+          "hp_sigma_ma_hu": 53.45539230194092,
+          "hp_sigma_shared_hu": 3.6484104740902006,
+          "hp_sigma_gt_unpredictable_hu": 6.689634927814956,
+          "frac_gt_var_unpredictable_median": 0.7798473730649792,
+          "frac_gt_var_unpredictable_iqr": [
+            0.4358493029233551,
+            1.0
+          ],
+          "flat_tissue_ssim_limit_median": 0.9970507144987704,
+          "flat_tissue_ssim_limit_iqr": [
+            0.9959484986680769,
+            0.9982955238946554
+          ],
+          "median_bias_ma_minus_gt_hu": -2.23797607421875
+        },
+        "100-150": {
+          "n_slices": 1510,
+          "ratio_median": 30.330646442647833,
+          "ratio_iqr": [
+            18.13634503078878,
+            47.03089513294512
+          ],
+          "corr_median": 0.060865221430195834,
+          "corr_iqr": [
+            0.02884971099524844,
+            0.11822678655426724
+          ],
+          "corr_hp1px_median": 0.026225804638758343,
+          "hp_sigma_gt_hu": 8.06742840852685,
+          "hp_sigma_ma_hu": 45.81781241242285,
+          "hp_sigma_shared_hu": 4.16717537657032,
+          "hp_sigma_gt_unpredictable_hu": 6.739487187945093,
+          "frac_gt_var_unpredictable_median": 0.7271537847919138,
+          "frac_gt_var_unpredictable_iqr": [
+            0.45212845223998954,
+            0.943127740533638
+          ],
+          "flat_tissue_ssim_limit_median": 0.997004272816181,
+          "flat_tissue_ssim_limit_iqr": [
+            0.996076462456253,
+            0.9980915073776468
+          ],
+          "median_bias_ma_minus_gt_hu": -2.281646728515625
+        },
+        ">=150": {
+          "n_slices": 1287,
+          "ratio_median": 24.434421297509445,
+          "ratio_iqr": [
+            15.02255608507403,
+            38.214860708466986
+          ],
+          "corr_median": 0.09350303412213211,
+          "corr_iqr": [
+            0.0411287389516711,
+            0.15732752483615597
+          ],
+          "corr_hp1px_median": 0.03423023504754565,
+          "hp_sigma_gt_hu": 8.354804818725585,
+          "hp_sigma_ma_hu": 42.49548965835571,
+          "hp_sigma_shared_hu": 5.186646011582433,
+          "hp_sigma_gt_unpredictable_hu": 6.444330747985839,
+          "frac_gt_var_unpredictable_median": 0.6148447154979116,
+          "frac_gt_var_unpredictable_iqr": [
+            0.3173837715096356,
+            0.8611317193846519
+          ],
+          "flat_tissue_ssim_limit_median": 0.9972728638237057,
+          "flat_tissue_ssim_limit_iqr": [
+            0.9962241754085265,
+            0.9985105593937577
+          ],
+          "median_bias_ma_minus_gt_hu": -1.524169921875
+        }
+      },
+      "verdict_band": ">=150",
+      "verdict": "PARTLY SHARED (a shared component, e.g. noise/texture of the source scan, plus independent simulation noise; the independent part is an irreducible floor)"
+    }
+  },
+  "C_coverage": {
+    "body": {
+      "body_frac_median": 0.40047645568847656,
+      "body_frac_iqr": [
+        0.3444337844848633,
+        0.45954036712646484
+      ]
+    },
+    "head": {
+      "body_frac_median": 0.409637451171875,
+      "body_frac_iqr": [
+        0.3261556625366211,
+        0.4824342727661133
+      ]
+    }
+  },
+  "D_leakage": {
+    "exact_duplicate_gt": {
+      "n_groups": 0,
+      "n_slices_in_groups": 0,
+      "n_groups_spanning_train_and_val": 0,
+      "examples": []
+    },
+    "exact_duplicate_ma": {
+      "n_groups": 0,
+      "n_slices_in_groups": 0,
+      "n_groups_spanning_train_and_val": 0,
+      "examples": []
+    },
+    "null_random_pairs": {
+      "body": {
+        "p50": 0.5634483098983765,
+        "p99": 0.8757353901863099,
+        "p99.9": 0.9694228899478929,
+        "p99.99": 0.9987371680736509
+      },
+      "head": {
+        "p50": 0.5526129305362701,
+        "p99": 0.9347190666198733,
+        "p99.9": 0.9967808332443251,
+        "p99.99": 0.9999836893975734
+      }
+    },
+    "consecutive_ids": {
+      "body": {
+        "n_pairs": 12373,
+        "median_sim": 0.996688723564148,
+        "frac_above_null_p99.9": 0.6144831487917239,
+        "frac_above_close_sim": 0.6135132950779923
+      },
+      "head": {
+        "n_pairs": 1595,
+        "median_sim": 0.9923871159553528,
+        "frac_above_null_p99.9": 0.2677115987460815,
+        "frac_above_close_sim": 0.7266457680250784
+      }
+    },
+    "nearest_neighbour_id_gap": {
+      "frac_gap_le_2": 0.7079285714285715,
+      "frac_gap_le_2_if_ids_were_random": 0.0005714285714285715,
+      "median_gap": 1.0
+    },
+    "val_to_train": {
+      "body": {
+        "n_val": 1237,
+        "median_nn_sim": 0.998170793056488,
+        "class_counts": {
+          "identical": 0,
+          "same_anatomy": 192,
+          "close": 953,
+          "weak": 72,
+          "no_close_match": 20
+        },
+        "frac_nn_sim_above_null_p99.9": 0.9288601455133387,
+        "sensitivity": {
+          "0.9": 0.9838318512530315,
+          "0.93": 0.9692805173807599,
+          "0.95": 0.9611964430072757,
+          "0.97": 0.9256265157639451,
+          "0.98": 0.8876313662085691,
+          "0.99": 0.8221503637833468,
+          "0.995": 0.751818916734034
+        }
+      },
+      "head": {
+        "n_val": 163,
+        "median_nn_sim": 0.9970076084136963,
+        "class_counts": {
+          "identical": 0,
+          "same_anatomy": 42,
+          "close": 114,
+          "weak": 4,
+          "no_close_match": 3
+        },
+        "frac_nn_sim_above_null_p99.9": 0.5398773006134969,
+        "sensitivity": {
+          "0.9": 0.9815950920245399,
+          "0.93": 0.9693251533742331,
+          "0.95": 0.9631901840490797,
+          "0.97": 0.9570552147239264,
+          "0.98": 0.9325153374233128,
+          "0.99": 0.8404907975460123,
+          "0.995": 0.6196319018404908
+        }
+      }
+    },
+    "groups_sensitivity": {
+      "0.9": {
+        "n_groups": 680,
+        "n_multi_slice_groups": 515,
+        "largest_group": 623,
+        "n_groups_spanning_split": 321,
+        "frac_val_in_spanning_groups": 0.9842857142857143
+      },
+      "0.93": {
+        "n_groups": 904,
+        "n_multi_slice_groups": 641,
+        "largest_group": 419,
+        "n_groups_spanning_split": 365,
+        "frac_val_in_spanning_groups": 0.9707142857142858
+      },
+      "0.95": {
+        "n_groups": 1113,
+        "n_multi_slice_groups": 726,
+        "largest_group": 417,
+        "n_groups_spanning_split": 384,
+        "frac_val_in_spanning_groups": 0.9635714285714285
+      },
+      "0.97": {
+        "n_groups": 1580,
+        "n_multi_slice_groups": 800,
+        "largest_group": 414,
+        "n_groups_spanning_split": 382,
+        "frac_val_in_spanning_groups": 0.9328571428571428
+      },
+      "0.98": {
+        "n_groups": 2074,
+        "n_multi_slice_groups": 853,
+        "largest_group": 390,
+        "n_groups_spanning_split": 375,
+        "frac_val_in_spanning_groups": 0.8992857142857142
+      },
+      "0.99": {
+        "n_groups": 3188,
+        "n_multi_slice_groups": 941,
+        "largest_group": 308,
+        "n_groups_spanning_split": 369,
+        "frac_val_in_spanning_groups": 0.83
+      },
+      "0.995": {
+        "n_groups": 4319,
+        "n_multi_slice_groups": 965,
+        "largest_group": 256,
+        "n_groups_spanning_split": 353,
+        "frac_val_in_spanning_groups": 0.7421428571428571
+      }
+    }
+  },
+  "runtime_s": 785.0
+}

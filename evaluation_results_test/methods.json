@@ -1,0 +1,620 @@
+{
+  "single_models": {
+    "e48_s3": {
+      "split": "grouped",
+      "ckpt": "checkpoints\\Models_artifact weighted\\best_size_e48_s3.pt"
+    },
+    "old_dual_gate": {
+      "split": "old",
+      "ckpt": "checkpoints\\MODELS_dual_swin\\best_beta_swin_dual_gate.pt"
+    },
+    "old_spade_mask": {
+      "split": "old",
+      "ckpt": "checkpoints\\MODELS_seed1\\best_alpha_swin_spade_hard_mask.pt"
+    },
+    "old_dual_xattn_all": {
+      "split": "old",
+      "ckpt": "checkpoints\\MODELS_dual_swin\\best_gamma_swin_dual_xattn_all.pt"
+    },
+    "old_swin_ma_li": {
+      "split": "old",
+      "ckpt": "checkpoints\\MODELS_seed1\\best_beta_swin_v2_mali.pt"
+    },
+    "gs_acdnet": {
+      "split": "grouped",
+      "ckpt": "checkpoints\\Models_artifact weighted\\best_gs_acdnet.pt"
+    },
+    "e126_s1": {
+      "split": "grouped",
+      "ckpt": "checkpoints\\Models_artifact weighted\\best_size_e126_s1.pt"
+    },
+    "base_s5": {
+      "split": "grouped",
+      "ckpt": "checkpoints\\Models_artifact weighted\\best_loss_base_e96_s5.pt"
+    },
+    "old_spade_soft": {
+      "split": "old",
+      "ckpt": "checkpoints\\MODELS_seed1\\best_delta_swin_spade_soft.pt"
+    },
+    "base_s2": {
+      "split": "grouped",
+      "ckpt": "checkpoints\\Models_artifact weighted\\best_loss_base_e96_s2.pt"
+    },
+    "old_oscnetplus": {
+      "split": "old",
+      "ckpt": "checkpoints\\baseline_methods\\best_beta_oscnetplus.pt"
+    },
+    "e126_s3": {
+      "split": "grouped",
+      "ckpt": "checkpoints\\Models_artifact weighted\\best_size_e126_s3.pt"
+    },
+    "base_s3": {
+      "split": "grouped",
+      "ckpt": "checkpoints\\Models_artifact weighted\\best_loss_base_e96_s3.pt"
+    },
+    "base_s4": {
+      "split": "grouped",
+      "ckpt": "checkpoints\\Models_artifact weighted\\best_loss_base_e96_s4.pt"
+    },
+    "old_dual_add": {
+      "split": "old",
+      "ckpt": "checkpoints\\MODELS_dual_swin\\best_alpha_swin_dual_add.pt"
+    },
+    "old_adn": {
+      "split": "old",
+      "ckpt": "checkpoints\\baseline_methods\\best_alpha_adn.pt"
+    },
+    "old_swin_ma": {
+      "split": "old",
+      "ckpt": "checkpoints\\MODELS_seed1\\best_alpha_swin_v2_ma.pt"
+    },
+    "e126_s2": {
+      "split": "grouped",
+      "ckpt": "checkpoints\\Models_artifact weighted\\best_size_e126_s2.pt"
+    },
+    "aw4_s2": {
+      "split": "grouped",
+      "ckpt": "checkpoints\\Models_artifact weighted\\best_loss_aw4_e96_s2.pt"
+    },
+    "e72_s1": {
+      "split": "grouped",
+      "ckpt": "checkpoints\\Models_artifact weighted\\best_size_e72_s1.pt"
+    },
+    "gs_oscnetplus_s43": {
+      "split": "grouped",
+      "ckpt": "checkpoints\\Models_artifact weighted\\best_gs_oscnetplus_s43.pt"
+    },
+    "aw4_s3": {
+      "split": "grouped",
+      "ckpt": "checkpoints\\Models_artifact weighted\\best_loss_aw4_e96_s3.pt"
+    },
+    "old_unet_ma": {
+      "split": "old",
+      "ckpt": "checkpoints\\MODELS_seed1\\best_beta_unet_ma.pt"
+    },
+    "old_unet_ma_li": {
+      "split": "old",
+      "ckpt": "checkpoints\\MODELS_seed1\\best_delta_unet_mali.pt"
+    },
+    "e72_s2": {
+      "split": "grouped",
+      "ckpt": "checkpoints\\Models_artifact weighted\\best_size_e72_s2.pt"
+    },
+    "old_swin_wide": {
+      "split": "old",
+      "ckpt": "checkpoints\\MODELS_dual_swin\\best_delta_swin_wide.pt"
+    },
+    "gs_acdnet_s43": {
+      "split": "grouped",
+      "ckpt": "checkpoints\\Models_artifact weighted\\best_gs_acdnet_s43.pt"
+    },
+    "aw4lp1_s1": {
+      "split": "grouped",
+      "ckpt": "checkpoints\\Models_artifact weighted\\best_loss_aw4lp1_e96_s1.pt"
+    },
+    "e48_s1": {
+      "split": "grouped",
+      "ckpt": "checkpoints\\Models_artifact weighted\\best_size_e48_s1.pt"
+    },
+    "e48_s2": {
+      "split": "grouped",
+      "ckpt": "checkpoints\\Models_artifact weighted\\best_size_e48_s2.pt"
+    },
+    "old_acdnet": {
+      "split": "old",
+      "ckpt": "checkpoints\\baseline_methods\\best_alpha_acdnet.pt"
+    },
+    "gs_oscnetplus": {
+      "split": "grouped",
+      "ckpt": "checkpoints\\Models_artifact weighted\\best_gs_oscnetplus.pt"
+    },
+    "aw4_s1": {
+      "split": "grouped",
+      "ckpt": "checkpoints\\Models_artifact weighted\\best_loss_aw4_e96_s1.pt"
+    },
+    "base_s1": {
+      "split": "grouped",
+      "ckpt": "checkpoints\\Models_artifact weighted\\best_loss_base_e96_s1.pt"
+    }
+  },
+  "methods": {
+    "ma": {
+      "ref": "ma",
+      "aapm": true
+    },
+    "li": {
+      "ref": "li",
+      "aapm": true
+    },
+    "base_s1": {
+      "members": [
+        "base_s1"
+      ],
+      "aapm": true
+    },
+    "base_s2": {
+      "members": [
+        "base_s2"
+      ],
+      "aapm": true
+    },
+    "base_s3": {
+      "members": [
+        "base_s3"
+      ],
+      "aapm": true
+    },
+    "base_s4": {
+      "members": [
+        "base_s4"
+      ],
+      "aapm": true
+    },
+    "base_s5": {
+      "members": [
+        "base_s5"
+      ],
+      "aapm": true
+    },
+    "aw4_s1": {
+      "members": [
+        "aw4_s1"
+      ],
+      "aapm": true
+    },
+    "e126_s1": {
+      "members": [
+        "e126_s1"
+      ],
+      "aapm": true
+    },
+    "e48_s1": {
+      "members": [
+        "e48_s1"
+      ],
+      "aapm": true
+    },
+    "aw4_s2": {
+      "members": [
+        "aw4_s2"
+      ],
+      "aapm": true
+    },
+    "e126_s2": {
+      "members": [
+        "e126_s2"
+      ],
+      "aapm": true
+    },
+    "e48_s2": {
+      "members": [
+        "e48_s2"
+      ],
+      "aapm": true
+    },
+    "aw4_s3": {
+      "members": [
+        "aw4_s3"
+      ],
+      "aapm": true
+    },
+    "e126_s3": {
+      "members": [
+        "e126_s3"
+      ],
+      "aapm": true
+    },
+    "e48_s3": {
+      "members": [
+        "e48_s3"
+      ],
+      "aapm": true
+    },
+    "aw4lp1_s1": {
+      "members": [
+        "aw4lp1_s1"
+      ],
+      "aapm": true
+    },
+    "e72_s1": {
+      "members": [
+        "e72_s1"
+      ],
+      "aapm": true
+    },
+    "e72_s2": {
+      "members": [
+        "e72_s2"
+      ],
+      "aapm": true
+    },
+    "gs_acdnet": {
+      "members": [
+        "gs_acdnet"
+      ],
+      "aapm": true
+    },
+    "gs_acdnet_s43": {
+      "members": [
+        "gs_acdnet_s43"
+      ],
+      "aapm": true
+    },
+    "gs_oscnetplus": {
+      "members": [
+        "gs_oscnetplus"
+      ],
+      "aapm": true
+    },
+    "gs_oscnetplus_s43": {
+      "members": [
+        "gs_oscnetplus_s43"
+      ],
+      "aapm": true
+    },
+    "old_swin_ma": {
+      "members": [
+        "old_swin_ma"
+      ],
+      "aapm": true
+    },
+    "old_swin_ma_li": {
+      "members": [
+        "old_swin_ma_li"
+      ],
+      "aapm": true
+    },
+    "old_spade_mask": {
+      "members": [
+        "old_spade_mask"
+      ],
+      "aapm": true
+    },
+    "old_spade_soft": {
+      "members": [
+        "old_spade_soft"
+      ],
+      "aapm": true
+    },
+    "old_unet_ma": {
+      "members": [
+        "old_unet_ma"
+      ],
+      "aapm": true
+    },
+    "old_unet_ma_li": {
+      "members": [
+        "old_unet_ma_li"
+      ],
+      "aapm": true
+    },
+    "old_acdnet": {
+      "members": [
+        "old_acdnet"
+      ],
+      "aapm": true
+    },
+    "old_oscnetplus": {
+      "members": [
+        "old_oscnetplus"
+      ],
+      "aapm": true
+    },
+    "old_adn": {
+      "members": [
+        "old_adn"
+      ],
+      "aapm": true
+    },
+    "old_dual_add": {
+      "members": [
+        "old_dual_add"
+      ],
+      "aapm": true
+    },
+    "old_dual_gate": {
+      "members": [
+        "old_dual_gate"
+      ],
+      "aapm": true
+    },
+    "old_dual_xattn_all": {
+      "members": [
+        "old_dual_xattn_all"
+      ],
+      "aapm": true
+    },
+    "old_swin_wide": {
+      "members": [
+        "old_swin_wide"
+      ],
+      "aapm": true
+    },
+    "ens_12": {
+      "members": [
+        "base_s1",
+        "base_s2"
+      ],
+      "aapm": true
+    },
+    "ens_13": {
+      "members": [
+        "base_s1",
+        "base_s3"
+      ],
+      "aapm": false
+    },
+    "ens_14": {
+      "members": [
+        "base_s1",
+        "base_s4"
+      ],
+      "aapm": false
+    },
+    "ens_15": {
+      "members": [
+        "base_s1",
+        "base_s5"
+      ],
+      "aapm": false
+    },
+    "ens_23": {
+      "members": [
+        "base_s2",
+        "base_s3"
+      ],
+      "aapm": false
+    },
+    "ens_24": {
+      "members": [
+        "base_s2",
+        "base_s4"
+      ],
+      "aapm": false
+    },
+    "ens_25": {
+      "members": [
+        "base_s2",
+        "base_s5"
+      ],
+      "aapm": false
+    },
+    "ens_34": {
+      "members": [
+        "base_s3",
+        "base_s4"
+      ],
+      "aapm": false
+    },
+    "ens_35": {
+      "members": [
+        "base_s3",
+        "base_s5"
+      ],
+      "aapm": false
+    },
+    "ens_45": {
+      "members": [
+        "base_s4",
+        "base_s5"
+      ],
+      "aapm": false
+    },
+    "ens_123": {
+      "members": [
+        "base_s1",
+        "base_s2",
+        "base_s3"
+      ],
+      "aapm": false
+    },
+    "ens_124": {
+      "members": [
+        "base_s1",
+        "base_s2",
+        "base_s4"
+      ],
+      "aapm": false
+    },
+    "ens_125": {
+      "members": [
+        "base_s1",
+        "base_s2",
+        "base_s5"
+      ],
+      "aapm": false
+    },
+    "ens_134": {
+      "members": [
+        "base_s1",
+        "base_s3",
+        "base_s4"
+      ],
+      "aapm": false
+    },
+    "ens_135": {
+      "members": [
+        "base_s1",
+        "base_s3",
+        "base_s5"
+      ],
+      "aapm": false
+    },
+    "ens_145": {
+      "members": [
+        "base_s1",
+        "base_s4",
+        "base_s5"
+      ],
+      "aapm": false
+    },
+    "ens_234": {
+      "members": [
+        "base_s2",
+        "base_s3",
+        "base_s4"
+      ],
+      "aapm": false
+    },
+    "ens_235": {
+      "members": [
+        "base_s2",
+        "base_s3",
+        "base_s5"
+      ],
+      "aapm": false
+    },
+    "ens_245": {
+      "members": [
+        "base_s2",
+        "base_s4",
+        "base_s5"
+      ],
+      "aapm": false
+    },
+    "ens_345": {
+      "members": [
+        "base_s3",
+        "base_s4",
+        "base_s5"
+      ],
+      "aapm": false
+    },
+    "ens_1234": {
+      "members": [
+        "base_s1",
+        "base_s2",
+        "base_s3",
+        "base_s4"
+      ],
+      "aapm": false
+    },
+    "ens_1235": {
+      "members": [
+        "base_s1",
+        "base_s2",
+        "base_s3",
+        "base_s5"
+      ],
+      "aapm": false
+    },
+    "ens_1245": {
+      "members": [
+        "base_s1",
+        "base_s2",
+        "base_s4",
+        "base_s5"
+      ],
+      "aapm": false
+    },
+    "ens_1345": {
+      "members": [
+        "base_s1",
+        "base_s3",
+        "base_s4",
+        "base_s5"
+      ],
+      "aapm": false
+    },
+    "ens_2345": {
+      "members": [
+        "base_s2",
+        "base_s3",
+        "base_s4",
+        "base_s5"
+      ],
+      "aapm": false
+    },
+    "ens_12345": {
+      "members": [
+        "base_s1",
+        "base_s2",
+        "base_s3",
+        "base_s4",
+        "base_s5"
+      ],
+      "aapm": true
+    },
+    "ens_e48x3": {
+      "members": [
+        "e48_s1",
+        "e48_s2",
+        "e48_s3"
+      ],
+      "aapm": true
+    },
+    "ens_e126x2": {
+      "members": [
+        "e126_s1",
+        "e126_s2"
+      ],
+      "aapm": true
+    },
+    "ref_oof_s1@base_s1": {
+      "members": [
+        "base_s1"
+      ],
+      "refiner": "refiner_oof_s1.pt",
+      "aapm": true
+    },
+    "ref_oof_s2@base_s1": {
+      "members": [
+        "base_s1"
+      ],
+      "refiner": "refiner_oof_s2.pt",
+      "aapm": true
+    },
+    "ref_oof_s3@base_s1": {
+      "members": [
+        "base_s1"
+      ],
+      "refiner": "refiner_oof_s3.pt",
+      "aapm": true
+    },
+    "ref_insample_s1@base_s1": {
+      "members": [
+        "base_s1"
+      ],
+      "refiner": "refiner_insample_s1.pt",
+      "aapm": true
+    },
+    "ref_oofavg@base_s1": {
+      "members": [
+        "base_s1"
+      ],
+      "refiner": [
+        "refiner_oof_s1.pt",
+        "refiner_oof_s2.pt",
+        "refiner_oof_s3.pt"
+      ],
+      "aapm": true
+    },
+    "ref_oof_s1@base_s2": {
+      "members": [
+        "base_s2"
+      ],
+      "refiner": "refiner_oof_s1.pt",
+      "aapm": true
+    }
+  }
+}

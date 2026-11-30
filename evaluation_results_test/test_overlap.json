@@ -1,0 +1,53 @@
+{
+  "null_random_pair_p99.9": {
+    "body": 0.9694228899478929,
+    "head": 0.9967808332443251
+  },
+  "twin_level": 0.999,
+  "body": {
+    "test_vs_pool": {
+      "n": 864,
+      "median_nn_sim": 0.8493198156356812,
+      "p90_nn_sim": 0.9031737387180329,
+      "frac_above_null_p99.9": 0.0,
+      "frac_twin_level_0.999": 0.0
+    },
+    "test_vs_grouped_train": {
+      "n": 864,
+      "median_nn_sim": 0.8492366075515747,
+      "p90_nn_sim": 0.9025773048400879,
+      "frac_above_null_p99.9": 0.0,
+      "frac_twin_level_0.999": 0.0
+    },
+    "grouped_val_vs_grouped_train (reference)": {
+      "n": 1227,
+      "median_nn_sim": 0.9159248471260071,
+      "p90_nn_sim": 0.984894585609436,
+      "frac_above_null_p99.9": 0.17359413202933985,
+      "frac_twin_level_0.999": 0.0
+    }
+  },
+  "head": {
+    "test_vs_pool": {
+      "n": 136,
+      "median_nn_sim": 0.961529016494751,
+      "p90_nn_sim": 0.9970889091491699,
+      "frac_above_null_p99.9": 0.11029411764705882,
+      "frac_twin_level_0.999": 0.022058823529411766
+    },
+    "test_vs_grouped_train": {
+      "n": 136,
+      "median_nn_sim": 0.9615306854248047,
+      "p90_nn_sim": 0.9970890581607819,
+      "frac_above_null_p99.9": 0.11029411764705882,
+      "frac_twin_level_0.999": 0.022058823529411766
+    },
+    "grouped_val_vs_grouped_train (reference)": {
+      "n": 176,
+      "median_nn_sim": 0.8049085140228271,
+      "p90_nn_sim": 0.9363854825496674,
+      "frac_above_null_p99.9": 0.005681818181818182,
+      "frac_twin_level_0.999": 0.0
+    }
+  }
+}
