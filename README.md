@@ -30,7 +30,9 @@ challenge cases.
   `train_oscnetplus.py` expect them under `models/acdnet/` and `models/oscnet/`; the changes we made (keyword
   hyper-parameters, kernel initialisation loaded relative to the module, deprecated PyTorch calls replaced; network
   math unchanged) are listed in `THIRD_PARTY_NOTICES.md`.
-* **Trained weights.** [Decide: release on Zenodo, or available on request.]
+* **Trained weights.** Not included because of their size (about 30 networks, 16–200 MB each, about 2.5 GB in total);
+  they are available from the corresponding author on request. The per-case and per-slice results of
+  every network are included, so every reported number can be checked without them.
 
 ## Reproduce the tables from the released results (no data, no GPU)
 
@@ -67,7 +69,60 @@ the image domain by `nmar_latest.py`.
 | Statistics, tables, figures | `analyze_transfer.py`, `analyze_masks.py`, `analyze_review2.py`, `paper_tables.py`, `paper_figures.py` |
 
 Fixed dataset settings (all models): HU window [-1024, 3072], clipped, normalized to [0, 1]; split seed 42.
-Training settings, seeds and the run-to-GPU assignment: [to be added from the training logs].
+
+## Training settings
+
+All networks were trained in fp32 (no mixed precision). Data paths below are placeholders.
+
+**Swin-UNets** (base, width, loss case studies; NVIDIA A100 40/80 GB on Google Colab: at batch 16 in fp32 they need
+about 33–35 GB). Common flags:
+
+```
+python trainer_wandb_unclipped.py --input_mode ma_li \
+  --ma_dir data_npy/input/MA_image --gt_dir data_npy/GT --li_dir data_npy/input/LI \
+  --mask_dir data_npy/input/metal_mask --metal_mask_on_gt \
+  --batch_size 16 --num_workers 4 --epochs 100 --learning_rate 2e-4 --warmup_epochs 5 --min_lr_ratio 0.01 \
+  --monitor_metric ssim --ssim_loss_weight 0 --early_stop_patience 0 \
+  --split_file splits/grouped_split_v1.csv  <run-specific flags>
+```
+
+| Runs | Run-specific flags | Checkpoint used |
+|---|---|---|
+| Base, C = 96, seeds 1–5 | `--model swinunet_v2 --model_cfg models/swin_unet_v2/config.yaml --seed {1..5}` | best validation SSIM |
+| C = 48, seeds 1–3 | `--model swinunet_v2 --model_cfg models/swin_unet_v2/config_e48.yaml --seed {1..3}` | best validation SSIM |
+| C = 72, seeds 1–2 | `--model swinunet_v2 --model_cfg models/swin_unet_v2/config_e72.yaml --seed {1,2}` | best validation SSIM |
+| C = 126, seeds 1–3 | `--model swin_wide --model_cfg models/swin_unet_dual/config_wide.yaml --seed {1..3}` | best validation SSIM |
+| Artifact-weighted loss, seeds 1–3 | base flags + `--artifact_weight 4 --seed {1..3}` | best validation SSIM |
+| Weighted + low-pass loss, seed 1 | base flags + `--artifact_weight 4 --artifact_lp_weight 1 --seed 1` | best validation SSIM |
+| Cross-fitting half models A, B | base flags with `--split_file splits/grouped_split_v1_cfA.csv` (or `_cfB`) `--seed 1 --debug_max_val_samples 1400` | last epoch (100) |
+
+**ACDNet and OSCNet+** (need the upstream code, see above; seeds 42 and 43 each; NVIDIA A100 on Google Colab, the two
+seed-43 runs were resumed on an NVIDIA L4 from their last epoch with the exact optimizer, scheduler and data-stream
+state):
+
+```
+python train_acdnet.py --ma_dir ... --gt_dir ... --li_dir ... --mask_dir ... --metal_mask_on_gt \
+  --split_file splits/grouped_split_v1.csv --batch_slices 32 --patches_per_slice 1 --seed {42,43}
+python train_oscnetplus.py  <same flags>
+```
+
+Defaults used: 64 × 64 patches, 800 iterations per epoch, 300 epochs, learning rate 2e-4 halved at fixed milestones
+(ACDNet 50/100/150/200, OSCNet+ 30/60/90/120/150/180), checkpoint with the best SSIM on a fixed 300-slice validation
+subset evaluated every 5 epochs.
+
+**Near-metal refiners** (NVIDIA GeForce RTX 4080 Laptop GPU, 12 GB):
+
+```
+python refiner/collect_crops.py --mode oof --ckpt_A <cross-fit A last.pt> --ckpt_B <cross-fit B last.pt>
+python refiner/collect_crops.py --mode val --ckpt_full <base seed 1 checkpoint>
+python refiner/train_refiner.py --train_dir data_npy/refiner_crops/oof --val_dir data_npy/refiner_crops/val \
+  --seed {1,2,3} --out refiner_runs/refiner_oof_s{1,2,3}.pt
+```
+
+Defaults used: 128 × 128 crops within 20 mm of metal, batch 32, 30 epochs, AdamW learning rate 3e-4, last epoch kept.
+The in-sample refiner uses crops from `--mode insample`; the refiners trained with estimated masks add
+`--est_dir data_npy/refiner_crops/oof_est --val_est_dir data_npy/refiner_crops/val_est` (crops from
+`refiner/collect_est_masks.py`).
 
 ## Derived results
 
